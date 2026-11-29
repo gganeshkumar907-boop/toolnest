@@ -119,5 +119,5 @@ $('printResume').addEventListener('click',()=>{if(!$('rName').value&&!$('rObject
 $('makePrompt').addEventListener('click',()=>{let t=$('aiTopic').value.trim();if(!t){alert('Enter a topic first.');return}$('promptResult').textContent='Help me with: '+t+'. Use a '+$('aiTone').value.toLowerCase()+' tone. Give a useful, accurate answer with clear steps and examples.'});
 $('copyPrompt').addEventListener('click',()=>{if(!$('promptResult').textContent){alert('Create a prompt first.');return}navigator.clipboard.writeText($('promptResult').textContent).then(()=>alert('Prompt copied.')).catch(()=>alert('Select and copy the prompt text.'))});
 $('year').textContent=new Date().getFullYear();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=6').catch(()=>{}));
 </script></body></html>
