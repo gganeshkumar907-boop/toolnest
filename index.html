@@ -113,7 +113,7 @@ const ids=['calc','pdf','photo','resume','names','ai'];let calcCurrent='0',calcP
 const $=id=>document.getElementById(id);
 function showTool(id){ids.forEach(x=>$(x).classList.toggle('active',x===id));$('home').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$(id).scrollIntoView({behavior:'smooth',block:'nearest'}),80)}
 function goHome(){ids.forEach(x=>$(x).classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('.tool-tile').forEach(b=>b.addEventListener('click',()=>showTool(b.dataset.id)));
+document.querySelectorAll('.tool-tile').forEach(b=>b.addEventListener('click',()=>{const id=b.getAttribute('data-id');if(id==='pdf'){ids.forEach(x=>$(x).classList.remove('active'));$('pdf').classList.add('active');$('pdf').style.display='block';$('home').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('pdf').scrollIntoView({behavior:'smooth',block:'start'}),120);return}showTool(id)}));
 document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>showTool(b.dataset.quick)));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',goHome));
 $('seeAll').addEventListener('click',()=>{$('search').focus();$('toolGrid').scrollIntoView({behavior:'smooth',block:'center'})});
